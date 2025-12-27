@@ -1,0 +1,1680 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap-glyphicons.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_83ec5ed6dd3aaf3465476cd089d35162 {
+                    position: relative;
+                    width: 100.0%;
+                    height: 100.0%;
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>#map {
+                position:absolute;
+                top:0;
+                bottom:0;
+                right:0;
+                left:0;
+                }
+            </style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+</head>
+<body>
+    
+    
+            <div class="folium-map" id="map_83ec5ed6dd3aaf3465476cd089d35162" ></div>
+        
+    
+<div style="
+    position: fixed; 
+    bottom: 50px; left: 50px; 
+    width: 200px; height: 150px; 
+    background-color: white;
+    border:2px solid grey;
+    z-index:9999;
+    font-size:14px;
+    padding: 10px;
+">
+<b>Zona Risiko Kebencanaan</b><br>
+<span style="color:red;">●</span> Tinggi (MMI ≥ 8)<br>
+<span style="color:orange;">●</span> Sedang (MMI = 7)<br>
+<span style="color:green;">●</span> Rendah (MMI ≤ 6)<br>
+<hr>
+<span style="color:black;">━</span> Jalur Sesar Lembang
+</div>
+    
+<div style="
+    position: fixed; 
+    bottom: 50px; left: 50px; 
+    width: 180px; height: 140px; 
+    background-color: white;
+    border:2px solid grey;
+    z-index:9999;
+    font-size:14px;
+    padding: 10px;
+">
+<b>Legenda Risiko</b><br>
+<span style="color:green;">●</span> Risiko Rendah<br>
+<span style="color:orange;">●</span> Risiko Sedang<br>
+<span style="color:red;">●</span> Risiko Tinggi<br>
+<hr>
+<span style="color:black;">━</span> Jalur Sesar
+</div>
+</body>
+<script>
+    
+    
+            var map_83ec5ed6dd3aaf3465476cd089d35162 = L.map(
+                "map_83ec5ed6dd3aaf3465476cd089d35162",
+                {
+                    center: [-6.8, 107.6],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 10,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
+
+                }
+            );
+
+            
+
+        
+    
+            var tile_layer_6bc8d7f67c6a6a41e47caffeac26cdfe = L.tileLayer(
+                "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 19,
+  "maxNativeZoom": 19,
+  "noWrap": false,
+  "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_6bc8d7f67c6a6a41e47caffeac26cdfe.addTo(map_83ec5ed6dd3aaf3465476cd089d35162);
+        
+    
+            tile_layer_6bc8d7f67c6a6a41e47caffeac26cdfe.addTo(map_83ec5ed6dd3aaf3465476cd089d35162);
+        
+    
+            var circle_marker_54bbd58fdcc3fc2adbdb911a9eea34a9 = L.circleMarker(
+                [-6.812, 107.623],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_83ec5ed6dd3aaf3465476cd089d35162);
+        
+    
+        var popup_39bf7ffe76bbcb79ea60bcc7b7fe855d = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_5618511bcd16f18badbbe9ff639be1f4 = $(`<div id="html_5618511bcd16f18badbbe9ff639be1f4" style="width: 100.0%; height: 100.0%;">         <b>Risiko:</b> Tinggi<br>         <b>MMI:</b> 8<br>         <b>PGA (g):</b> 0.48<br>         <b>Populasi:</b> 10500         </div>`)[0];
+                popup_39bf7ffe76bbcb79ea60bcc7b7fe855d.setContent(html_5618511bcd16f18badbbe9ff639be1f4);
+            
+        
+
+        circle_marker_54bbd58fdcc3fc2adbdb911a9eea34a9.bindPopup(popup_39bf7ffe76bbcb79ea60bcc7b7fe855d)
+        ;
+
+        
+    
+    
+            var circle_marker_4a562c7a47467637599e828fda6caf08 = L.circleMarker(
+                [-6.809, 107.62],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_83ec5ed6dd3aaf3465476cd089d35162);
+        
+    
+        var popup_0db2962bd71f21f85545c57507b0d914 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_e30c827824445bc0c41f942efbfa0858 = $(`<div id="html_e30c827824445bc0c41f942efbfa0858" style="width: 100.0%; height: 100.0%;">         <b>Risiko:</b> Tinggi<br>         <b>MMI:</b> 8<br>         <b>PGA (g):</b> 0.44<br>         <b>Populasi:</b> 9800         </div>`)[0];
+                popup_0db2962bd71f21f85545c57507b0d914.setContent(html_e30c827824445bc0c41f942efbfa0858);
+            
+        
+
+        circle_marker_4a562c7a47467637599e828fda6caf08.bindPopup(popup_0db2962bd71f21f85545c57507b0d914)
+        ;
+
+        
+    
+    
+            var circle_marker_0f84ece14ff9881cee7afec002ddb873 = L.circleMarker(
+                [-6.805, 107.618],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_83ec5ed6dd3aaf3465476cd089d35162);
+        
+    
+        var popup_70ed53619bc4c314e67f3b655083ae1d = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_0c5729058401fd2fc7ee6729f1942419 = $(`<div id="html_0c5729058401fd2fc7ee6729f1942419" style="width: 100.0%; height: 100.0%;">         <b>Risiko:</b> Tinggi<br>         <b>MMI:</b> 7<br>         <b>PGA (g):</b> 0.36<br>         <b>Populasi:</b> 7600         </div>`)[0];
+                popup_70ed53619bc4c314e67f3b655083ae1d.setContent(html_0c5729058401fd2fc7ee6729f1942419);
+            
+        
+
+        circle_marker_0f84ece14ff9881cee7afec002ddb873.bindPopup(popup_70ed53619bc4c314e67f3b655083ae1d)
+        ;
+
+        
+    
+    
+            var circle_marker_6807995ecd82a14c01591b68b0b8100e = L.circleMarker(
+                [-6.8, 107.615],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_83ec5ed6dd3aaf3465476cd089d35162);
+        
+    
+        var popup_6f1caf3005088b70108ffc04719312a5 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_c2c6d0741c2694300197d7eafbcc160f = $(`<div id="html_c2c6d0741c2694300197d7eafbcc160f" style="width: 100.0%; height: 100.0%;">         <b>Risiko:</b> Tinggi<br>         <b>MMI:</b> 7<br>         <b>PGA (g):</b> 0.3<br>         <b>Populasi:</b> 6200         </div>`)[0];
+                popup_6f1caf3005088b70108ffc04719312a5.setContent(html_c2c6d0741c2694300197d7eafbcc160f);
+            
+        
+
+        circle_marker_6807995ecd82a14c01591b68b0b8100e.bindPopup(popup_6f1caf3005088b70108ffc04719312a5)
+        ;
+
+        
+    
+    
+            var circle_marker_4e24383e2c0177550357526808563e5f = L.circleMarker(
+                [-6.795, 107.612],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_83ec5ed6dd3aaf3465476cd089d35162);
+        
+    
+        var popup_dadfab7ec312a26bf85991252f3d11fd = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_74ab8e48ca59d14e91e2cb06a941df8f = $(`<div id="html_74ab8e48ca59d14e91e2cb06a941df8f" style="width: 100.0%; height: 100.0%;">         <b>Risiko:</b> Sedang<br>         <b>MMI:</b> 6<br>         <b>PGA (g):</b> 0.26<br>         <b>Populasi:</b> 5100         </div>`)[0];
+                popup_dadfab7ec312a26bf85991252f3d11fd.setContent(html_74ab8e48ca59d14e91e2cb06a941df8f);
+            
+        
+
+        circle_marker_4e24383e2c0177550357526808563e5f.bindPopup(popup_dadfab7ec312a26bf85991252f3d11fd)
+        ;
+
+        
+    
+    
+            var circle_marker_ba031ddc20078decafc74d4ab0f481b5 = L.circleMarker(
+                [-6.79, 107.61],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_83ec5ed6dd3aaf3465476cd089d35162);
+        
+    
+        var popup_e438deed44a7eb2c977f7feb02412384 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_85d7129debf0c80e05af262ed2ace6f6 = $(`<div id="html_85d7129debf0c80e05af262ed2ace6f6" style="width: 100.0%; height: 100.0%;">         <b>Risiko:</b> Sedang<br>         <b>MMI:</b> 6<br>         <b>PGA (g):</b> 0.21<br>         <b>Populasi:</b> 4200         </div>`)[0];
+                popup_e438deed44a7eb2c977f7feb02412384.setContent(html_85d7129debf0c80e05af262ed2ace6f6);
+            
+        
+
+        circle_marker_ba031ddc20078decafc74d4ab0f481b5.bindPopup(popup_e438deed44a7eb2c977f7feb02412384)
+        ;
+
+        
+    
+    
+            var circle_marker_4c3cf2169919c26255a41f6ca92a73d4 = L.circleMarker(
+                [-6.785, 107.607],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_83ec5ed6dd3aaf3465476cd089d35162);
+        
+    
+        var popup_2ad5164f66f66e5234cc881437ddb3c3 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_f4b3afd005aaf9cc1ca75e28d1109bce = $(`<div id="html_f4b3afd005aaf9cc1ca75e28d1109bce" style="width: 100.0%; height: 100.0%;">         <b>Risiko:</b> Sedang<br>         <b>MMI:</b> 5<br>         <b>PGA (g):</b> 0.18<br>         <b>Populasi:</b> 3600         </div>`)[0];
+                popup_2ad5164f66f66e5234cc881437ddb3c3.setContent(html_f4b3afd005aaf9cc1ca75e28d1109bce);
+            
+        
+
+        circle_marker_4c3cf2169919c26255a41f6ca92a73d4.bindPopup(popup_2ad5164f66f66e5234cc881437ddb3c3)
+        ;
+
+        
+    
+    
+            var circle_marker_801867ee3e8926b00eeb5d9fb34f6841 = L.circleMarker(
+                [-6.78, 107.605],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_83ec5ed6dd3aaf3465476cd089d35162);
+        
+    
+        var popup_001c6426b8277ef8ae981a85e211eb07 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_888153d067789d3b7c03b31fe00ca7b9 = $(`<div id="html_888153d067789d3b7c03b31fe00ca7b9" style="width: 100.0%; height: 100.0%;">         <b>Risiko:</b> Sedang<br>         <b>MMI:</b> 5<br>         <b>PGA (g):</b> 0.15<br>         <b>Populasi:</b> 3000         </div>`)[0];
+                popup_001c6426b8277ef8ae981a85e211eb07.setContent(html_888153d067789d3b7c03b31fe00ca7b9);
+            
+        
+
+        circle_marker_801867ee3e8926b00eeb5d9fb34f6841.bindPopup(popup_001c6426b8277ef8ae981a85e211eb07)
+        ;
+
+        
+    
+    
+            var circle_marker_bc9159ae55943fcabf54b7ee6ab8c73d = L.circleMarker(
+                [-6.775, 107.602],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_83ec5ed6dd3aaf3465476cd089d35162);
+        
+    
+        var popup_a700a81f13a088301fbb094c82193c43 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_2a278864ae85a2c15808d65bd204b171 = $(`<div id="html_2a278864ae85a2c15808d65bd204b171" style="width: 100.0%; height: 100.0%;">         <b>Risiko:</b> Sedang<br>         <b>MMI:</b> 5<br>         <b>PGA (g):</b> 0.13<br>         <b>Populasi:</b> 2600         </div>`)[0];
+                popup_a700a81f13a088301fbb094c82193c43.setContent(html_2a278864ae85a2c15808d65bd204b171);
+            
+        
+
+        circle_marker_bc9159ae55943fcabf54b7ee6ab8c73d.bindPopup(popup_a700a81f13a088301fbb094c82193c43)
+        ;
+
+        
+    
+    
+            var circle_marker_178de26cf76f58dbe2cea54646a6df4b = L.circleMarker(
+                [-6.77, 107.6],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_83ec5ed6dd3aaf3465476cd089d35162);
+        
+    
+        var popup_7242fed893afa97307fd73a62159f054 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_dba6af19d0e493a07e15becd246cbba1 = $(`<div id="html_dba6af19d0e493a07e15becd246cbba1" style="width: 100.0%; height: 100.0%;">         <b>Risiko:</b> Rendah<br>         <b>MMI:</b> 4<br>         <b>PGA (g):</b> 0.1<br>         <b>Populasi:</b> 2100         </div>`)[0];
+                popup_7242fed893afa97307fd73a62159f054.setContent(html_dba6af19d0e493a07e15becd246cbba1);
+            
+        
+
+        circle_marker_178de26cf76f58dbe2cea54646a6df4b.bindPopup(popup_7242fed893afa97307fd73a62159f054)
+        ;
+
+        
+    
+    
+            var circle_marker_7c5c45812905bd4dc8979fe29a5fbb98 = L.circleMarker(
+                [-6.812, 107.623],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_83ec5ed6dd3aaf3465476cd089d35162);
+        
+    
+        var popup_304f28cf993d56667bec6ecc28094f11 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_8292c4174effc99ae2d9e913b783257f = $(`<div id="html_8292c4174effc99ae2d9e913b783257f" style="width: 100.0%; height: 100.0%;">         <b>Risiko:</b> Tinggi<br>         <b>MMI:</b> 8<br>         <b>PGA (g):</b> 0.48<br>         <b>Populasi:</b> 10800         </div>`)[0];
+                popup_304f28cf993d56667bec6ecc28094f11.setContent(html_8292c4174effc99ae2d9e913b783257f);
+            
+        
+
+        circle_marker_7c5c45812905bd4dc8979fe29a5fbb98.bindPopup(popup_304f28cf993d56667bec6ecc28094f11)
+        ;
+
+        
+    
+    
+            var circle_marker_0aa9e807251296fcabc5d29cf52ae5cd = L.circleMarker(
+                [-6.811, 107.622],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_83ec5ed6dd3aaf3465476cd089d35162);
+        
+    
+        var popup_91dfe6435c009eebd28081b5ebac2210 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_67a24be64281797f24fcce4e7cf6225d = $(`<div id="html_67a24be64281797f24fcce4e7cf6225d" style="width: 100.0%; height: 100.0%;">         <b>Risiko:</b> Tinggi<br>         <b>MMI:</b> 8<br>         <b>PGA (g):</b> 0.46<br>         <b>Populasi:</b> 10500         </div>`)[0];
+                popup_91dfe6435c009eebd28081b5ebac2210.setContent(html_67a24be64281797f24fcce4e7cf6225d);
+            
+        
+
+        circle_marker_0aa9e807251296fcabc5d29cf52ae5cd.bindPopup(popup_91dfe6435c009eebd28081b5ebac2210)
+        ;
+
+        
+    
+    
+            var circle_marker_a165fdf817b4dd7f60f756899720ad70 = L.circleMarker(
+                [-6.81, 107.621],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_83ec5ed6dd3aaf3465476cd089d35162);
+        
+    
+        var popup_0530daf9d45c99d85761594b45dd9985 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_cc47bc37890ed0b5a0979caa2c740db0 = $(`<div id="html_cc47bc37890ed0b5a0979caa2c740db0" style="width: 100.0%; height: 100.0%;">         <b>Risiko:</b> Tinggi<br>         <b>MMI:</b> 8<br>         <b>PGA (g):</b> 0.44<br>         <b>Populasi:</b> 10200         </div>`)[0];
+                popup_0530daf9d45c99d85761594b45dd9985.setContent(html_cc47bc37890ed0b5a0979caa2c740db0);
+            
+        
+
+        circle_marker_a165fdf817b4dd7f60f756899720ad70.bindPopup(popup_0530daf9d45c99d85761594b45dd9985)
+        ;
+
+        
+    
+    
+            var circle_marker_6a2e371fa1ac47b2d9165a4684b28b8e = L.circleMarker(
+                [-6.809, 107.62],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_83ec5ed6dd3aaf3465476cd089d35162);
+        
+    
+        var popup_e856ed9e904a40328402dfe710427228 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_231c795a99a37ce9843c1fa90a8894ba = $(`<div id="html_231c795a99a37ce9843c1fa90a8894ba" style="width: 100.0%; height: 100.0%;">         <b>Risiko:</b> Tinggi<br>         <b>MMI:</b> 8<br>         <b>PGA (g):</b> 0.42<br>         <b>Populasi:</b> 9800         </div>`)[0];
+                popup_e856ed9e904a40328402dfe710427228.setContent(html_231c795a99a37ce9843c1fa90a8894ba);
+            
+        
+
+        circle_marker_6a2e371fa1ac47b2d9165a4684b28b8e.bindPopup(popup_e856ed9e904a40328402dfe710427228)
+        ;
+
+        
+    
+    
+            var circle_marker_f696895125ae25da1bba35fd18656bac = L.circleMarker(
+                [-6.808, 107.619],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_83ec5ed6dd3aaf3465476cd089d35162);
+        
+    
+        var popup_f56179fc22bacc7ae85ccdf6cad5ba2b = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_33a9182d7bb0c25c7a5d4996ee9b0dd1 = $(`<div id="html_33a9182d7bb0c25c7a5d4996ee9b0dd1" style="width: 100.0%; height: 100.0%;">         <b>Risiko:</b> Tinggi<br>         <b>MMI:</b> 7<br>         <b>PGA (g):</b> 0.4<br>         <b>Populasi:</b> 9500         </div>`)[0];
+                popup_f56179fc22bacc7ae85ccdf6cad5ba2b.setContent(html_33a9182d7bb0c25c7a5d4996ee9b0dd1);
+            
+        
+
+        circle_marker_f696895125ae25da1bba35fd18656bac.bindPopup(popup_f56179fc22bacc7ae85ccdf6cad5ba2b)
+        ;
+
+        
+    
+    
+            var circle_marker_e2225da2b6e82585f129a375b61ecf40 = L.circleMarker(
+                [-6.807, 107.618],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_83ec5ed6dd3aaf3465476cd089d35162);
+        
+    
+        var popup_e86e8d4296bbf6d405467a43997324a0 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_d2e1367e82cd5f3f1920323c9ad5bad5 = $(`<div id="html_d2e1367e82cd5f3f1920323c9ad5bad5" style="width: 100.0%; height: 100.0%;">         <b>Risiko:</b> Tinggi<br>         <b>MMI:</b> 7<br>         <b>PGA (g):</b> 0.38<br>         <b>Populasi:</b> 8800         </div>`)[0];
+                popup_e86e8d4296bbf6d405467a43997324a0.setContent(html_d2e1367e82cd5f3f1920323c9ad5bad5);
+            
+        
+
+        circle_marker_e2225da2b6e82585f129a375b61ecf40.bindPopup(popup_e86e8d4296bbf6d405467a43997324a0)
+        ;
+
+        
+    
+    
+            var circle_marker_d85a5d477a5c280e24f1cf6dda686047 = L.circleMarker(
+                [-6.806, 107.617],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_83ec5ed6dd3aaf3465476cd089d35162);
+        
+    
+        var popup_ec5d1df53975d7e9784bff3462e15ac9 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_51db9f79d094cfb0d26a600370f51a37 = $(`<div id="html_51db9f79d094cfb0d26a600370f51a37" style="width: 100.0%; height: 100.0%;">         <b>Risiko:</b> Tinggi<br>         <b>MMI:</b> 7<br>         <b>PGA (g):</b> 0.36<br>         <b>Populasi:</b> 7600         </div>`)[0];
+                popup_ec5d1df53975d7e9784bff3462e15ac9.setContent(html_51db9f79d094cfb0d26a600370f51a37);
+            
+        
+
+        circle_marker_d85a5d477a5c280e24f1cf6dda686047.bindPopup(popup_ec5d1df53975d7e9784bff3462e15ac9)
+        ;
+
+        
+    
+    
+            var circle_marker_4da13413696aea7edd69cb8e357de43b = L.circleMarker(
+                [-6.805, 107.616],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_83ec5ed6dd3aaf3465476cd089d35162);
+        
+    
+        var popup_027b3bbfe243d2c96ea76641300e0ad4 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_5929818c6f3104f00af8c92228e622f8 = $(`<div id="html_5929818c6f3104f00af8c92228e622f8" style="width: 100.0%; height: 100.0%;">         <b>Risiko:</b> Tinggi<br>         <b>MMI:</b> 7<br>         <b>PGA (g):</b> 0.34<br>         <b>Populasi:</b> 7400         </div>`)[0];
+                popup_027b3bbfe243d2c96ea76641300e0ad4.setContent(html_5929818c6f3104f00af8c92228e622f8);
+            
+        
+
+        circle_marker_4da13413696aea7edd69cb8e357de43b.bindPopup(popup_027b3bbfe243d2c96ea76641300e0ad4)
+        ;
+
+        
+    
+    
+            var circle_marker_b702f64f9b3815b8c9500a07c64de3a5 = L.circleMarker(
+                [-6.804, 107.615],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_83ec5ed6dd3aaf3465476cd089d35162);
+        
+    
+        var popup_7e927eb3e5e92f6c361d786607bc4fbd = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_6d0808876176ddf250ca1fa55b8df5dd = $(`<div id="html_6d0808876176ddf250ca1fa55b8df5dd" style="width: 100.0%; height: 100.0%;">         <b>Risiko:</b> Tinggi<br>         <b>MMI:</b> 7<br>         <b>PGA (g):</b> 0.32<br>         <b>Populasi:</b> 7200         </div>`)[0];
+                popup_7e927eb3e5e92f6c361d786607bc4fbd.setContent(html_6d0808876176ddf250ca1fa55b8df5dd);
+            
+        
+
+        circle_marker_b702f64f9b3815b8c9500a07c64de3a5.bindPopup(popup_7e927eb3e5e92f6c361d786607bc4fbd)
+        ;
+
+        
+    
+    
+            var circle_marker_78da4f19218a1b2d1ab4dbe9ecd5a365 = L.circleMarker(
+                [-6.803, 107.614],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_83ec5ed6dd3aaf3465476cd089d35162);
+        
+    
+        var popup_f7b6601952ed077d239ecf65001220b6 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_14a69e544f9d3d360af9b46de140b001 = $(`<div id="html_14a69e544f9d3d360af9b46de140b001" style="width: 100.0%; height: 100.0%;">         <b>Risiko:</b> Sedang<br>         <b>MMI:</b> 6<br>         <b>PGA (g):</b> 0.3<br>         <b>Populasi:</b> 6900         </div>`)[0];
+                popup_f7b6601952ed077d239ecf65001220b6.setContent(html_14a69e544f9d3d360af9b46de140b001);
+            
+        
+
+        circle_marker_78da4f19218a1b2d1ab4dbe9ecd5a365.bindPopup(popup_f7b6601952ed077d239ecf65001220b6)
+        ;
+
+        
+    
+    
+            var circle_marker_613044ea809a7f5aea29998999ea7de2 = L.circleMarker(
+                [-6.802, 107.613],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_83ec5ed6dd3aaf3465476cd089d35162);
+        
+    
+        var popup_320e99a3d8f1e34d44174a876d7bf34a = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_970ef25a3514f2354e842c323ba7b64f = $(`<div id="html_970ef25a3514f2354e842c323ba7b64f" style="width: 100.0%; height: 100.0%;">         <b>Risiko:</b> Sedang<br>         <b>MMI:</b> 6<br>         <b>PGA (g):</b> 0.28<br>         <b>Populasi:</b> 6600         </div>`)[0];
+                popup_320e99a3d8f1e34d44174a876d7bf34a.setContent(html_970ef25a3514f2354e842c323ba7b64f);
+            
+        
+
+        circle_marker_613044ea809a7f5aea29998999ea7de2.bindPopup(popup_320e99a3d8f1e34d44174a876d7bf34a)
+        ;
+
+        
+    
+    
+            var circle_marker_bbbca953cd10231e6846b12aa22cf6f4 = L.circleMarker(
+                [-6.801, 107.612],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_83ec5ed6dd3aaf3465476cd089d35162);
+        
+    
+        var popup_f4e61f2c23217f7ea17c5bf80570ce72 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_cc0b7a162b6bbb9ca33f617ac98b7f2f = $(`<div id="html_cc0b7a162b6bbb9ca33f617ac98b7f2f" style="width: 100.0%; height: 100.0%;">         <b>Risiko:</b> Sedang<br>         <b>MMI:</b> 6<br>         <b>PGA (g):</b> 0.26<br>         <b>Populasi:</b> 6300         </div>`)[0];
+                popup_f4e61f2c23217f7ea17c5bf80570ce72.setContent(html_cc0b7a162b6bbb9ca33f617ac98b7f2f);
+            
+        
+
+        circle_marker_bbbca953cd10231e6846b12aa22cf6f4.bindPopup(popup_f4e61f2c23217f7ea17c5bf80570ce72)
+        ;
+
+        
+    
+    
+            var circle_marker_77f42c05c36acfce49bf5921ccf01ef4 = L.circleMarker(
+                [-6.8, 107.611],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_83ec5ed6dd3aaf3465476cd089d35162);
+        
+    
+        var popup_4b70f3776476b5670d98ae6dda252044 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_ed1f461e4adaf5726304587e617de6ec = $(`<div id="html_ed1f461e4adaf5726304587e617de6ec" style="width: 100.0%; height: 100.0%;">         <b>Risiko:</b> Sedang<br>         <b>MMI:</b> 6<br>         <b>PGA (g):</b> 0.25<br>         <b>Populasi:</b> 6000         </div>`)[0];
+                popup_4b70f3776476b5670d98ae6dda252044.setContent(html_ed1f461e4adaf5726304587e617de6ec);
+            
+        
+
+        circle_marker_77f42c05c36acfce49bf5921ccf01ef4.bindPopup(popup_4b70f3776476b5670d98ae6dda252044)
+        ;
+
+        
+    
+    
+            var circle_marker_7c40258e7632cccc21262129db4a26df = L.circleMarker(
+                [-6.799, 107.61],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_83ec5ed6dd3aaf3465476cd089d35162);
+        
+    
+        var popup_9b87fe7761958981f4f2b0389929220c = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_bc74506d97513d7a73019d5dd9505bc5 = $(`<div id="html_bc74506d97513d7a73019d5dd9505bc5" style="width: 100.0%; height: 100.0%;">         <b>Risiko:</b> Sedang<br>         <b>MMI:</b> 6<br>         <b>PGA (g):</b> 0.23<br>         <b>Populasi:</b> 5600         </div>`)[0];
+                popup_9b87fe7761958981f4f2b0389929220c.setContent(html_bc74506d97513d7a73019d5dd9505bc5);
+            
+        
+
+        circle_marker_7c40258e7632cccc21262129db4a26df.bindPopup(popup_9b87fe7761958981f4f2b0389929220c)
+        ;
+
+        
+    
+    
+            var circle_marker_bd1d4e8ec10daf14099df6ce48682a63 = L.circleMarker(
+                [-6.798, 107.609],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_83ec5ed6dd3aaf3465476cd089d35162);
+        
+    
+        var popup_85be95b561719a6955c7f692a30a0d4a = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_40e96903169f1578e9de0b0eed99ffbe = $(`<div id="html_40e96903169f1578e9de0b0eed99ffbe" style="width: 100.0%; height: 100.0%;">         <b>Risiko:</b> Sedang<br>         <b>MMI:</b> 6<br>         <b>PGA (g):</b> 0.22<br>         <b>Populasi:</b> 5300         </div>`)[0];
+                popup_85be95b561719a6955c7f692a30a0d4a.setContent(html_40e96903169f1578e9de0b0eed99ffbe);
+            
+        
+
+        circle_marker_bd1d4e8ec10daf14099df6ce48682a63.bindPopup(popup_85be95b561719a6955c7f692a30a0d4a)
+        ;
+
+        
+    
+    
+            var circle_marker_7226f37e4f758bdcea3d8bec7af8cde5 = L.circleMarker(
+                [-6.797, 107.608],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_83ec5ed6dd3aaf3465476cd089d35162);
+        
+    
+        var popup_8c2ab73956cad58803acea032a4432e1 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_1f401a58cb8e0f8960dc2ca9988686d9 = $(`<div id="html_1f401a58cb8e0f8960dc2ca9988686d9" style="width: 100.0%; height: 100.0%;">         <b>Risiko:</b> Sedang<br>         <b>MMI:</b> 5<br>         <b>PGA (g):</b> 0.2<br>         <b>Populasi:</b> 5000         </div>`)[0];
+                popup_8c2ab73956cad58803acea032a4432e1.setContent(html_1f401a58cb8e0f8960dc2ca9988686d9);
+            
+        
+
+        circle_marker_7226f37e4f758bdcea3d8bec7af8cde5.bindPopup(popup_8c2ab73956cad58803acea032a4432e1)
+        ;
+
+        
+    
+    
+            var circle_marker_15e5e139f6339daf8f82cb7823cc9d64 = L.circleMarker(
+                [-6.796, 107.607],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_83ec5ed6dd3aaf3465476cd089d35162);
+        
+    
+        var popup_e4c7363175b3c491a1403e912d836d13 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_6be55d35c37c15d4bd9552718458fe05 = $(`<div id="html_6be55d35c37c15d4bd9552718458fe05" style="width: 100.0%; height: 100.0%;">         <b>Risiko:</b> Sedang<br>         <b>MMI:</b> 5<br>         <b>PGA (g):</b> 0.19<br>         <b>Populasi:</b> 4700         </div>`)[0];
+                popup_e4c7363175b3c491a1403e912d836d13.setContent(html_6be55d35c37c15d4bd9552718458fe05);
+            
+        
+
+        circle_marker_15e5e139f6339daf8f82cb7823cc9d64.bindPopup(popup_e4c7363175b3c491a1403e912d836d13)
+        ;
+
+        
+    
+    
+            var circle_marker_b5845b1ce52be37dc3b7e68bf325eac9 = L.circleMarker(
+                [-6.795, 107.606],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_83ec5ed6dd3aaf3465476cd089d35162);
+        
+    
+        var popup_72e8095fd50e6c570592dca1add68048 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_b8a13881ed34ce47bce7c2bfe2c1f52a = $(`<div id="html_b8a13881ed34ce47bce7c2bfe2c1f52a" style="width: 100.0%; height: 100.0%;">         <b>Risiko:</b> Sedang<br>         <b>MMI:</b> 5<br>         <b>PGA (g):</b> 0.17<br>         <b>Populasi:</b> 4400         </div>`)[0];
+                popup_72e8095fd50e6c570592dca1add68048.setContent(html_b8a13881ed34ce47bce7c2bfe2c1f52a);
+            
+        
+
+        circle_marker_b5845b1ce52be37dc3b7e68bf325eac9.bindPopup(popup_72e8095fd50e6c570592dca1add68048)
+        ;
+
+        
+    
+    
+            var circle_marker_8e8fe8333c11deaa29c99dcad1b38058 = L.circleMarker(
+                [-6.794, 107.605],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_83ec5ed6dd3aaf3465476cd089d35162);
+        
+    
+        var popup_c24d33c71786f5d1e5cc14ef887f1deb = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_3a4c735b62551c4b1079b32b59e4da3a = $(`<div id="html_3a4c735b62551c4b1079b32b59e4da3a" style="width: 100.0%; height: 100.0%;">         <b>Risiko:</b> Sedang<br>         <b>MMI:</b> 5<br>         <b>PGA (g):</b> 0.15<br>         <b>Populasi:</b> 4100         </div>`)[0];
+                popup_c24d33c71786f5d1e5cc14ef887f1deb.setContent(html_3a4c735b62551c4b1079b32b59e4da3a);
+            
+        
+
+        circle_marker_8e8fe8333c11deaa29c99dcad1b38058.bindPopup(popup_c24d33c71786f5d1e5cc14ef887f1deb)
+        ;
+
+        
+    
+    
+            var circle_marker_9ff6c38ca417ce1e1eb05c8288992a07 = L.circleMarker(
+                [-6.793, 107.604],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_83ec5ed6dd3aaf3465476cd089d35162);
+        
+    
+        var popup_232ff0a6f7573cdb8199902ace5cbd0f = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_f7ca6c37c39ca43f2dcf4d965ace2adc = $(`<div id="html_f7ca6c37c39ca43f2dcf4d965ace2adc" style="width: 100.0%; height: 100.0%;">         <b>Risiko:</b> Rendah<br>         <b>MMI:</b> 4<br>         <b>PGA (g):</b> 0.13<br>         <b>Populasi:</b> 3800         </div>`)[0];
+                popup_232ff0a6f7573cdb8199902ace5cbd0f.setContent(html_f7ca6c37c39ca43f2dcf4d965ace2adc);
+            
+        
+
+        circle_marker_9ff6c38ca417ce1e1eb05c8288992a07.bindPopup(popup_232ff0a6f7573cdb8199902ace5cbd0f)
+        ;
+
+        
+    
+    
+            var circle_marker_a210d586853103efd2633b47c2f84b6c = L.circleMarker(
+                [-6.792, 107.603],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_83ec5ed6dd3aaf3465476cd089d35162);
+        
+    
+        var popup_73eba9abd576bf5bf2f0f4910c54bfc2 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_d1f9211e5c08d29ace4e80dac471aec6 = $(`<div id="html_d1f9211e5c08d29ace4e80dac471aec6" style="width: 100.0%; height: 100.0%;">         <b>Risiko:</b> Rendah<br>         <b>MMI:</b> 4<br>         <b>PGA (g):</b> 0.11<br>         <b>Populasi:</b> 3500         </div>`)[0];
+                popup_73eba9abd576bf5bf2f0f4910c54bfc2.setContent(html_d1f9211e5c08d29ace4e80dac471aec6);
+            
+        
+
+        circle_marker_a210d586853103efd2633b47c2f84b6c.bindPopup(popup_73eba9abd576bf5bf2f0f4910c54bfc2)
+        ;
+
+        
+    
+    
+            var circle_marker_a1739fc8bb2f215ef43eabe9804dee81 = L.circleMarker(
+                [-6.791, 107.602],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_83ec5ed6dd3aaf3465476cd089d35162);
+        
+    
+        var popup_2e11af1ddda220e078b49f9846aa45bd = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_012dca3b9e0c6d05f6df2545973419c2 = $(`<div id="html_012dca3b9e0c6d05f6df2545973419c2" style="width: 100.0%; height: 100.0%;">         <b>Risiko:</b> Rendah<br>         <b>MMI:</b> 4<br>         <b>PGA (g):</b> 0.1<br>         <b>Populasi:</b> 3200         </div>`)[0];
+                popup_2e11af1ddda220e078b49f9846aa45bd.setContent(html_012dca3b9e0c6d05f6df2545973419c2);
+            
+        
+
+        circle_marker_a1739fc8bb2f215ef43eabe9804dee81.bindPopup(popup_2e11af1ddda220e078b49f9846aa45bd)
+        ;
+
+        
+    
+    
+            var circle_marker_6922e06e31139d8db7a8afbabecb6bcc = L.circleMarker(
+                [-6.79, 107.601],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(map_83ec5ed6dd3aaf3465476cd089d35162);
+        
+    
+        var popup_d567bff0f14e1d9b9987e0bc146d4931 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_f0b0668a4b3e5eed70910d1d1bfc9831 = $(`<div id="html_f0b0668a4b3e5eed70910d1d1bfc9831" style="width: 100.0%; height: 100.0%;">         <b>Risiko:</b> Rendah<br>         <b>MMI:</b> 4<br>         <b>PGA (g):</b> 0.09<br>         <b>Populasi:</b> 3000         </div>`)[0];
+                popup_d567bff0f14e1d9b9987e0bc146d4931.setContent(html_f0b0668a4b3e5eed70910d1d1bfc9831);
+            
+        
+
+        circle_marker_6922e06e31139d8db7a8afbabecb6bcc.bindPopup(popup_d567bff0f14e1d9b9987e0bc146d4931)
+        ;
+
+        
+    
+    
+            tile_layer_6bc8d7f67c6a6a41e47caffeac26cdfe.addTo(map_83ec5ed6dd3aaf3465476cd089d35162);
+        
+    
+            var poly_line_dbf6485fa2d61c05052d1fb5dedeed9a = L.polyline(
+                [[-6.812, 107.623], [-6.809, 107.62], [-6.805, 107.618], [-6.8, 107.615], [-6.795, 107.612], [-6.79, 107.61], [-6.785, 107.607], [-6.78, 107.605], [-6.775, 107.602], [-6.77, 107.6], [-6.812, 107.623], [-6.811, 107.622], [-6.81, 107.621], [-6.809, 107.62], [-6.808, 107.619], [-6.807, 107.618], [-6.806, 107.617], [-6.805, 107.616], [-6.804, 107.615], [-6.803, 107.614], [-6.802, 107.613], [-6.801, 107.612], [-6.8, 107.611], [-6.799, 107.61], [-6.798, 107.609], [-6.797, 107.608], [-6.796, 107.607], [-6.795, 107.606], [-6.794, 107.605], [-6.793, 107.604], [-6.792, 107.603], [-6.791, 107.602], [-6.79, 107.601]],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "black", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": true, "weight": 4}
+            ).addTo(map_83ec5ed6dd3aaf3465476cd089d35162);
+        
+    
+            poly_line_dbf6485fa2d61c05052d1fb5dedeed9a.bindTooltip(
+                `<div>
+                     Jalur Sesar Lembang
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_71d33e1d5ad3b5084c9aa3c1985208d0 = L.circleMarker(
+                [-6.812, 107.623],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(map_83ec5ed6dd3aaf3465476cd089d35162);
+        
+    
+        var popup_4775137cb9233e043e574d9b9649e367 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_d9c4c782f6dff9c8ec5adcb1c8dcbe08 = $(`<div id="html_d9c4c782f6dff9c8ec5adcb1c8dcbe08" style="width: 100.0%; height: 100.0%;">         <b>Risiko:</b> Tinggi<br>         <b>MMI:</b> 8<br>         <b>PGA (g):</b> 0.48<br>         <b>Kepadatan Penduduk:</b> 10500         </div>`)[0];
+                popup_4775137cb9233e043e574d9b9649e367.setContent(html_d9c4c782f6dff9c8ec5adcb1c8dcbe08);
+            
+        
+
+        circle_marker_71d33e1d5ad3b5084c9aa3c1985208d0.bindPopup(popup_4775137cb9233e043e574d9b9649e367)
+        ;
+
+        
+    
+    
+            var circle_marker_930c951e2eb8208503c68a7e65ffdf77 = L.circleMarker(
+                [-6.809, 107.62],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(map_83ec5ed6dd3aaf3465476cd089d35162);
+        
+    
+        var popup_be5c352a77bf0581c21ee4fd8424f41a = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_b639343962e59af306ad05f97d0a5944 = $(`<div id="html_b639343962e59af306ad05f97d0a5944" style="width: 100.0%; height: 100.0%;">         <b>Risiko:</b> Tinggi<br>         <b>MMI:</b> 8<br>         <b>PGA (g):</b> 0.44<br>         <b>Kepadatan Penduduk:</b> 9800         </div>`)[0];
+                popup_be5c352a77bf0581c21ee4fd8424f41a.setContent(html_b639343962e59af306ad05f97d0a5944);
+            
+        
+
+        circle_marker_930c951e2eb8208503c68a7e65ffdf77.bindPopup(popup_be5c352a77bf0581c21ee4fd8424f41a)
+        ;
+
+        
+    
+    
+            var circle_marker_d7090467ebc9d6ac9ea8f600b362e370 = L.circleMarker(
+                [-6.805, 107.618],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(map_83ec5ed6dd3aaf3465476cd089d35162);
+        
+    
+        var popup_dde163638071e3053c8a22a44eca58fb = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_db001cd78af3d69e08cb6bfe45a3baf6 = $(`<div id="html_db001cd78af3d69e08cb6bfe45a3baf6" style="width: 100.0%; height: 100.0%;">         <b>Risiko:</b> Tinggi<br>         <b>MMI:</b> 7<br>         <b>PGA (g):</b> 0.36<br>         <b>Kepadatan Penduduk:</b> 7600         </div>`)[0];
+                popup_dde163638071e3053c8a22a44eca58fb.setContent(html_db001cd78af3d69e08cb6bfe45a3baf6);
+            
+        
+
+        circle_marker_d7090467ebc9d6ac9ea8f600b362e370.bindPopup(popup_dde163638071e3053c8a22a44eca58fb)
+        ;
+
+        
+    
+    
+            var circle_marker_b9721c8db482e23a9cd647d065710199 = L.circleMarker(
+                [-6.8, 107.615],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(map_83ec5ed6dd3aaf3465476cd089d35162);
+        
+    
+        var popup_b1750394714f5eb7d34b123b6b1871da = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_893fa567897cdb9e5767f33cb19e0177 = $(`<div id="html_893fa567897cdb9e5767f33cb19e0177" style="width: 100.0%; height: 100.0%;">         <b>Risiko:</b> Tinggi<br>         <b>MMI:</b> 7<br>         <b>PGA (g):</b> 0.3<br>         <b>Kepadatan Penduduk:</b> 6200         </div>`)[0];
+                popup_b1750394714f5eb7d34b123b6b1871da.setContent(html_893fa567897cdb9e5767f33cb19e0177);
+            
+        
+
+        circle_marker_b9721c8db482e23a9cd647d065710199.bindPopup(popup_b1750394714f5eb7d34b123b6b1871da)
+        ;
+
+        
+    
+    
+            var circle_marker_da8696f53a0f95c1a35f8d08a53b15ea = L.circleMarker(
+                [-6.795, 107.612],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(map_83ec5ed6dd3aaf3465476cd089d35162);
+        
+    
+        var popup_83d63a4d54bb7b160054b999a8131e69 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_5333a0ae5dac940a897c81c452b461ea = $(`<div id="html_5333a0ae5dac940a897c81c452b461ea" style="width: 100.0%; height: 100.0%;">         <b>Risiko:</b> Sedang<br>         <b>MMI:</b> 6<br>         <b>PGA (g):</b> 0.26<br>         <b>Kepadatan Penduduk:</b> 5100         </div>`)[0];
+                popup_83d63a4d54bb7b160054b999a8131e69.setContent(html_5333a0ae5dac940a897c81c452b461ea);
+            
+        
+
+        circle_marker_da8696f53a0f95c1a35f8d08a53b15ea.bindPopup(popup_83d63a4d54bb7b160054b999a8131e69)
+        ;
+
+        
+    
+    
+            var circle_marker_edede8a7daebcaf7f3b7ce2bf3dcc6af = L.circleMarker(
+                [-6.79, 107.61],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(map_83ec5ed6dd3aaf3465476cd089d35162);
+        
+    
+        var popup_f1e115c53368b099f3b1a4bd2e995616 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_d20134d4b135d09f0b4b9af4c7d0ffbd = $(`<div id="html_d20134d4b135d09f0b4b9af4c7d0ffbd" style="width: 100.0%; height: 100.0%;">         <b>Risiko:</b> Sedang<br>         <b>MMI:</b> 6<br>         <b>PGA (g):</b> 0.21<br>         <b>Kepadatan Penduduk:</b> 4200         </div>`)[0];
+                popup_f1e115c53368b099f3b1a4bd2e995616.setContent(html_d20134d4b135d09f0b4b9af4c7d0ffbd);
+            
+        
+
+        circle_marker_edede8a7daebcaf7f3b7ce2bf3dcc6af.bindPopup(popup_f1e115c53368b099f3b1a4bd2e995616)
+        ;
+
+        
+    
+    
+            var circle_marker_1337aa8e63332263b093e1d84f897706 = L.circleMarker(
+                [-6.785, 107.607],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(map_83ec5ed6dd3aaf3465476cd089d35162);
+        
+    
+        var popup_1fccf8184eeb047684ebb88282bb149c = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_1e73cf867e829a8b541070a303d8e770 = $(`<div id="html_1e73cf867e829a8b541070a303d8e770" style="width: 100.0%; height: 100.0%;">         <b>Risiko:</b> Sedang<br>         <b>MMI:</b> 5<br>         <b>PGA (g):</b> 0.18<br>         <b>Kepadatan Penduduk:</b> 3600         </div>`)[0];
+                popup_1fccf8184eeb047684ebb88282bb149c.setContent(html_1e73cf867e829a8b541070a303d8e770);
+            
+        
+
+        circle_marker_1337aa8e63332263b093e1d84f897706.bindPopup(popup_1fccf8184eeb047684ebb88282bb149c)
+        ;
+
+        
+    
+    
+            var circle_marker_b927cc8214dd4a8ff3bfca98e19e5783 = L.circleMarker(
+                [-6.78, 107.605],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(map_83ec5ed6dd3aaf3465476cd089d35162);
+        
+    
+        var popup_a0d3b20d50b6afc7ecc814b44e2d17a4 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_a5bc72be425517880b9270ac800b0638 = $(`<div id="html_a5bc72be425517880b9270ac800b0638" style="width: 100.0%; height: 100.0%;">         <b>Risiko:</b> Sedang<br>         <b>MMI:</b> 5<br>         <b>PGA (g):</b> 0.15<br>         <b>Kepadatan Penduduk:</b> 3000         </div>`)[0];
+                popup_a0d3b20d50b6afc7ecc814b44e2d17a4.setContent(html_a5bc72be425517880b9270ac800b0638);
+            
+        
+
+        circle_marker_b927cc8214dd4a8ff3bfca98e19e5783.bindPopup(popup_a0d3b20d50b6afc7ecc814b44e2d17a4)
+        ;
+
+        
+    
+    
+            var circle_marker_963a183e8b94960b4b64a93059acff1f = L.circleMarker(
+                [-6.775, 107.602],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(map_83ec5ed6dd3aaf3465476cd089d35162);
+        
+    
+        var popup_c8e45cf1aa33a48b2287f026a3163ed9 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_541d1926a2503703208bc470cf42998f = $(`<div id="html_541d1926a2503703208bc470cf42998f" style="width: 100.0%; height: 100.0%;">         <b>Risiko:</b> Sedang<br>         <b>MMI:</b> 5<br>         <b>PGA (g):</b> 0.13<br>         <b>Kepadatan Penduduk:</b> 2600         </div>`)[0];
+                popup_c8e45cf1aa33a48b2287f026a3163ed9.setContent(html_541d1926a2503703208bc470cf42998f);
+            
+        
+
+        circle_marker_963a183e8b94960b4b64a93059acff1f.bindPopup(popup_c8e45cf1aa33a48b2287f026a3163ed9)
+        ;
+
+        
+    
+    
+            var circle_marker_5971fcbf3c712d41e585791bf79ee9e0 = L.circleMarker(
+                [-6.77, 107.6],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(map_83ec5ed6dd3aaf3465476cd089d35162);
+        
+    
+        var popup_96a23c664b3274b073d6983523519081 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_166206ce1a2764c45e721613f1c7eda5 = $(`<div id="html_166206ce1a2764c45e721613f1c7eda5" style="width: 100.0%; height: 100.0%;">         <b>Risiko:</b> Rendah<br>         <b>MMI:</b> 4<br>         <b>PGA (g):</b> 0.1<br>         <b>Kepadatan Penduduk:</b> 2100         </div>`)[0];
+                popup_96a23c664b3274b073d6983523519081.setContent(html_166206ce1a2764c45e721613f1c7eda5);
+            
+        
+
+        circle_marker_5971fcbf3c712d41e585791bf79ee9e0.bindPopup(popup_96a23c664b3274b073d6983523519081)
+        ;
+
+        
+    
+    
+            var circle_marker_e46df9e0c364ff0ee6e225f116fb3b82 = L.circleMarker(
+                [-6.812, 107.623],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(map_83ec5ed6dd3aaf3465476cd089d35162);
+        
+    
+        var popup_23d170add4a55e367a9e47e4bc718a9b = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_9b09a66a7ddfe98802012978b9f6aa58 = $(`<div id="html_9b09a66a7ddfe98802012978b9f6aa58" style="width: 100.0%; height: 100.0%;">         <b>Risiko:</b> Tinggi<br>         <b>MMI:</b> 8<br>         <b>PGA (g):</b> 0.48<br>         <b>Kepadatan Penduduk:</b> 10800         </div>`)[0];
+                popup_23d170add4a55e367a9e47e4bc718a9b.setContent(html_9b09a66a7ddfe98802012978b9f6aa58);
+            
+        
+
+        circle_marker_e46df9e0c364ff0ee6e225f116fb3b82.bindPopup(popup_23d170add4a55e367a9e47e4bc718a9b)
+        ;
+
+        
+    
+    
+            var circle_marker_daefbed651d047b82911daa0406bc905 = L.circleMarker(
+                [-6.811, 107.622],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(map_83ec5ed6dd3aaf3465476cd089d35162);
+        
+    
+        var popup_75a9a9686720fe6833334552fec3d3d5 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_dff6ad78c413460cd42f1c0a6cf14461 = $(`<div id="html_dff6ad78c413460cd42f1c0a6cf14461" style="width: 100.0%; height: 100.0%;">         <b>Risiko:</b> Tinggi<br>         <b>MMI:</b> 8<br>         <b>PGA (g):</b> 0.46<br>         <b>Kepadatan Penduduk:</b> 10500         </div>`)[0];
+                popup_75a9a9686720fe6833334552fec3d3d5.setContent(html_dff6ad78c413460cd42f1c0a6cf14461);
+            
+        
+
+        circle_marker_daefbed651d047b82911daa0406bc905.bindPopup(popup_75a9a9686720fe6833334552fec3d3d5)
+        ;
+
+        
+    
+    
+            var circle_marker_148b9c2df2d0b1eb5c50fb533e2dd3fb = L.circleMarker(
+                [-6.81, 107.621],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(map_83ec5ed6dd3aaf3465476cd089d35162);
+        
+    
+        var popup_a9fbf28e2b9961cfcdbaa34b4c901bb7 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_b524bed9a85bc48f3c3cd7f18ba12f56 = $(`<div id="html_b524bed9a85bc48f3c3cd7f18ba12f56" style="width: 100.0%; height: 100.0%;">         <b>Risiko:</b> Tinggi<br>         <b>MMI:</b> 8<br>         <b>PGA (g):</b> 0.44<br>         <b>Kepadatan Penduduk:</b> 10200         </div>`)[0];
+                popup_a9fbf28e2b9961cfcdbaa34b4c901bb7.setContent(html_b524bed9a85bc48f3c3cd7f18ba12f56);
+            
+        
+
+        circle_marker_148b9c2df2d0b1eb5c50fb533e2dd3fb.bindPopup(popup_a9fbf28e2b9961cfcdbaa34b4c901bb7)
+        ;
+
+        
+    
+    
+            var circle_marker_5ff55207565e421be12a2a1b9cf2bad8 = L.circleMarker(
+                [-6.809, 107.62],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(map_83ec5ed6dd3aaf3465476cd089d35162);
+        
+    
+        var popup_e953d63eb534de1881074ad3564bd3d8 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_9c54a2b36ee62cb173a6dbd95901ffac = $(`<div id="html_9c54a2b36ee62cb173a6dbd95901ffac" style="width: 100.0%; height: 100.0%;">         <b>Risiko:</b> Tinggi<br>         <b>MMI:</b> 8<br>         <b>PGA (g):</b> 0.42<br>         <b>Kepadatan Penduduk:</b> 9800         </div>`)[0];
+                popup_e953d63eb534de1881074ad3564bd3d8.setContent(html_9c54a2b36ee62cb173a6dbd95901ffac);
+            
+        
+
+        circle_marker_5ff55207565e421be12a2a1b9cf2bad8.bindPopup(popup_e953d63eb534de1881074ad3564bd3d8)
+        ;
+
+        
+    
+    
+            var circle_marker_2f7586a2bcd1e791b12e69e92dabab20 = L.circleMarker(
+                [-6.808, 107.619],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(map_83ec5ed6dd3aaf3465476cd089d35162);
+        
+    
+        var popup_513cfc0f4feef832995eeba6c6556c6c = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_85a8be3a80e09eb9e75db81299f4899b = $(`<div id="html_85a8be3a80e09eb9e75db81299f4899b" style="width: 100.0%; height: 100.0%;">         <b>Risiko:</b> Tinggi<br>         <b>MMI:</b> 7<br>         <b>PGA (g):</b> 0.4<br>         <b>Kepadatan Penduduk:</b> 9500         </div>`)[0];
+                popup_513cfc0f4feef832995eeba6c6556c6c.setContent(html_85a8be3a80e09eb9e75db81299f4899b);
+            
+        
+
+        circle_marker_2f7586a2bcd1e791b12e69e92dabab20.bindPopup(popup_513cfc0f4feef832995eeba6c6556c6c)
+        ;
+
+        
+    
+    
+            var circle_marker_a0f567f2d71181aae2340bb0346613b5 = L.circleMarker(
+                [-6.807, 107.618],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(map_83ec5ed6dd3aaf3465476cd089d35162);
+        
+    
+        var popup_146aaba1a1f6562bb727729ed576a716 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_8fd79b3e234a0d4a8516590e398b5343 = $(`<div id="html_8fd79b3e234a0d4a8516590e398b5343" style="width: 100.0%; height: 100.0%;">         <b>Risiko:</b> Tinggi<br>         <b>MMI:</b> 7<br>         <b>PGA (g):</b> 0.38<br>         <b>Kepadatan Penduduk:</b> 8800         </div>`)[0];
+                popup_146aaba1a1f6562bb727729ed576a716.setContent(html_8fd79b3e234a0d4a8516590e398b5343);
+            
+        
+
+        circle_marker_a0f567f2d71181aae2340bb0346613b5.bindPopup(popup_146aaba1a1f6562bb727729ed576a716)
+        ;
+
+        
+    
+    
+            var circle_marker_864dc9399accd25979e256e617dab0f5 = L.circleMarker(
+                [-6.806, 107.617],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(map_83ec5ed6dd3aaf3465476cd089d35162);
+        
+    
+        var popup_fe3d8ea13aef6a70c497ebcb17d50050 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_d1743d5ac055c87bad331d8cd8f1f80d = $(`<div id="html_d1743d5ac055c87bad331d8cd8f1f80d" style="width: 100.0%; height: 100.0%;">         <b>Risiko:</b> Tinggi<br>         <b>MMI:</b> 7<br>         <b>PGA (g):</b> 0.36<br>         <b>Kepadatan Penduduk:</b> 7600         </div>`)[0];
+                popup_fe3d8ea13aef6a70c497ebcb17d50050.setContent(html_d1743d5ac055c87bad331d8cd8f1f80d);
+            
+        
+
+        circle_marker_864dc9399accd25979e256e617dab0f5.bindPopup(popup_fe3d8ea13aef6a70c497ebcb17d50050)
+        ;
+
+        
+    
+    
+            var circle_marker_61d53f1ad241446f0e3b36538b167722 = L.circleMarker(
+                [-6.805, 107.616],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(map_83ec5ed6dd3aaf3465476cd089d35162);
+        
+    
+        var popup_21868be2afdd0c9a222bd70df6078322 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_11094e30f464d0c7c7f8038fb4ac3c01 = $(`<div id="html_11094e30f464d0c7c7f8038fb4ac3c01" style="width: 100.0%; height: 100.0%;">         <b>Risiko:</b> Tinggi<br>         <b>MMI:</b> 7<br>         <b>PGA (g):</b> 0.34<br>         <b>Kepadatan Penduduk:</b> 7400         </div>`)[0];
+                popup_21868be2afdd0c9a222bd70df6078322.setContent(html_11094e30f464d0c7c7f8038fb4ac3c01);
+            
+        
+
+        circle_marker_61d53f1ad241446f0e3b36538b167722.bindPopup(popup_21868be2afdd0c9a222bd70df6078322)
+        ;
+
+        
+    
+    
+            var circle_marker_23a9d5888e15cb5df60a6c88187a34b4 = L.circleMarker(
+                [-6.804, 107.615],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(map_83ec5ed6dd3aaf3465476cd089d35162);
+        
+    
+        var popup_817e37667127e742ff1d3490fd0a99f0 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_4ff706b6b0b89e622ccf8ea5b96c71ca = $(`<div id="html_4ff706b6b0b89e622ccf8ea5b96c71ca" style="width: 100.0%; height: 100.0%;">         <b>Risiko:</b> Tinggi<br>         <b>MMI:</b> 7<br>         <b>PGA (g):</b> 0.32<br>         <b>Kepadatan Penduduk:</b> 7200         </div>`)[0];
+                popup_817e37667127e742ff1d3490fd0a99f0.setContent(html_4ff706b6b0b89e622ccf8ea5b96c71ca);
+            
+        
+
+        circle_marker_23a9d5888e15cb5df60a6c88187a34b4.bindPopup(popup_817e37667127e742ff1d3490fd0a99f0)
+        ;
+
+        
+    
+    
+            var circle_marker_de852f468a3a7aa15262c617ab8c8ba5 = L.circleMarker(
+                [-6.803, 107.614],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(map_83ec5ed6dd3aaf3465476cd089d35162);
+        
+    
+        var popup_3a831165232adcc03722074295751c00 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_17e048df8d0f12e3263b0b15a302dae5 = $(`<div id="html_17e048df8d0f12e3263b0b15a302dae5" style="width: 100.0%; height: 100.0%;">         <b>Risiko:</b> Sedang<br>         <b>MMI:</b> 6<br>         <b>PGA (g):</b> 0.3<br>         <b>Kepadatan Penduduk:</b> 6900         </div>`)[0];
+                popup_3a831165232adcc03722074295751c00.setContent(html_17e048df8d0f12e3263b0b15a302dae5);
+            
+        
+
+        circle_marker_de852f468a3a7aa15262c617ab8c8ba5.bindPopup(popup_3a831165232adcc03722074295751c00)
+        ;
+
+        
+    
+    
+            var circle_marker_57410caf5c167ca150a29ab0469d0820 = L.circleMarker(
+                [-6.802, 107.613],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(map_83ec5ed6dd3aaf3465476cd089d35162);
+        
+    
+        var popup_0fe1848b8af90ebbc1bf87936ebbab65 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_aa92c9340116b5ce3f105ed4055c6e3b = $(`<div id="html_aa92c9340116b5ce3f105ed4055c6e3b" style="width: 100.0%; height: 100.0%;">         <b>Risiko:</b> Sedang<br>         <b>MMI:</b> 6<br>         <b>PGA (g):</b> 0.28<br>         <b>Kepadatan Penduduk:</b> 6600         </div>`)[0];
+                popup_0fe1848b8af90ebbc1bf87936ebbab65.setContent(html_aa92c9340116b5ce3f105ed4055c6e3b);
+            
+        
+
+        circle_marker_57410caf5c167ca150a29ab0469d0820.bindPopup(popup_0fe1848b8af90ebbc1bf87936ebbab65)
+        ;
+
+        
+    
+    
+            var circle_marker_56e3f3376a0843f7ad90607837239c00 = L.circleMarker(
+                [-6.801, 107.612],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(map_83ec5ed6dd3aaf3465476cd089d35162);
+        
+    
+        var popup_99c449d90ad4f8148645a7ef8a62d1ec = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_929824d4f10c5d68dba64bf39b4e14d8 = $(`<div id="html_929824d4f10c5d68dba64bf39b4e14d8" style="width: 100.0%; height: 100.0%;">         <b>Risiko:</b> Sedang<br>         <b>MMI:</b> 6<br>         <b>PGA (g):</b> 0.26<br>         <b>Kepadatan Penduduk:</b> 6300         </div>`)[0];
+                popup_99c449d90ad4f8148645a7ef8a62d1ec.setContent(html_929824d4f10c5d68dba64bf39b4e14d8);
+            
+        
+
+        circle_marker_56e3f3376a0843f7ad90607837239c00.bindPopup(popup_99c449d90ad4f8148645a7ef8a62d1ec)
+        ;
+
+        
+    
+    
+            var circle_marker_1d13afc2ad56174e9f78ee86cd3385c4 = L.circleMarker(
+                [-6.8, 107.611],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(map_83ec5ed6dd3aaf3465476cd089d35162);
+        
+    
+        var popup_5588cbfaff13f31faa4a2fdce85e8424 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_47018a3a6937ec517f9665cb37a17bd2 = $(`<div id="html_47018a3a6937ec517f9665cb37a17bd2" style="width: 100.0%; height: 100.0%;">         <b>Risiko:</b> Sedang<br>         <b>MMI:</b> 6<br>         <b>PGA (g):</b> 0.25<br>         <b>Kepadatan Penduduk:</b> 6000         </div>`)[0];
+                popup_5588cbfaff13f31faa4a2fdce85e8424.setContent(html_47018a3a6937ec517f9665cb37a17bd2);
+            
+        
+
+        circle_marker_1d13afc2ad56174e9f78ee86cd3385c4.bindPopup(popup_5588cbfaff13f31faa4a2fdce85e8424)
+        ;
+
+        
+    
+    
+            var circle_marker_6c4e3f56dd03e5a7511c8d2514485943 = L.circleMarker(
+                [-6.799, 107.61],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(map_83ec5ed6dd3aaf3465476cd089d35162);
+        
+    
+        var popup_4130a4274e4b3d4adb8f5d0f80ff141e = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_38840432a236d33606207fc4237821c6 = $(`<div id="html_38840432a236d33606207fc4237821c6" style="width: 100.0%; height: 100.0%;">         <b>Risiko:</b> Sedang<br>         <b>MMI:</b> 6<br>         <b>PGA (g):</b> 0.23<br>         <b>Kepadatan Penduduk:</b> 5600         </div>`)[0];
+                popup_4130a4274e4b3d4adb8f5d0f80ff141e.setContent(html_38840432a236d33606207fc4237821c6);
+            
+        
+
+        circle_marker_6c4e3f56dd03e5a7511c8d2514485943.bindPopup(popup_4130a4274e4b3d4adb8f5d0f80ff141e)
+        ;
+
+        
+    
+    
+            var circle_marker_5bbc7b5af5c3feb13d09e2fa73caf639 = L.circleMarker(
+                [-6.798, 107.609],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(map_83ec5ed6dd3aaf3465476cd089d35162);
+        
+    
+        var popup_29eb58214f12b64b4199d6d51f8311d0 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_14840ac9413395c5db3757372de2d9c0 = $(`<div id="html_14840ac9413395c5db3757372de2d9c0" style="width: 100.0%; height: 100.0%;">         <b>Risiko:</b> Sedang<br>         <b>MMI:</b> 6<br>         <b>PGA (g):</b> 0.22<br>         <b>Kepadatan Penduduk:</b> 5300         </div>`)[0];
+                popup_29eb58214f12b64b4199d6d51f8311d0.setContent(html_14840ac9413395c5db3757372de2d9c0);
+            
+        
+
+        circle_marker_5bbc7b5af5c3feb13d09e2fa73caf639.bindPopup(popup_29eb58214f12b64b4199d6d51f8311d0)
+        ;
+
+        
+    
+    
+            var circle_marker_f72be3c935ca8ddfd9d247850fde405e = L.circleMarker(
+                [-6.797, 107.608],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(map_83ec5ed6dd3aaf3465476cd089d35162);
+        
+    
+        var popup_97d8b25b8fabab07ed9952a49fe74462 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_81d2fbebe0e59b3374a91451ad5ad2ad = $(`<div id="html_81d2fbebe0e59b3374a91451ad5ad2ad" style="width: 100.0%; height: 100.0%;">         <b>Risiko:</b> Sedang<br>         <b>MMI:</b> 5<br>         <b>PGA (g):</b> 0.2<br>         <b>Kepadatan Penduduk:</b> 5000         </div>`)[0];
+                popup_97d8b25b8fabab07ed9952a49fe74462.setContent(html_81d2fbebe0e59b3374a91451ad5ad2ad);
+            
+        
+
+        circle_marker_f72be3c935ca8ddfd9d247850fde405e.bindPopup(popup_97d8b25b8fabab07ed9952a49fe74462)
+        ;
+
+        
+    
+    
+            var circle_marker_5a2ebee3ca2176ecf820fefe026f1585 = L.circleMarker(
+                [-6.796, 107.607],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(map_83ec5ed6dd3aaf3465476cd089d35162);
+        
+    
+        var popup_2f22d6256e1f6715a4c16beb5b27b08f = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_4284fc47d7ed9f6e2388f9aeeee9a35d = $(`<div id="html_4284fc47d7ed9f6e2388f9aeeee9a35d" style="width: 100.0%; height: 100.0%;">         <b>Risiko:</b> Sedang<br>         <b>MMI:</b> 5<br>         <b>PGA (g):</b> 0.19<br>         <b>Kepadatan Penduduk:</b> 4700         </div>`)[0];
+                popup_2f22d6256e1f6715a4c16beb5b27b08f.setContent(html_4284fc47d7ed9f6e2388f9aeeee9a35d);
+            
+        
+
+        circle_marker_5a2ebee3ca2176ecf820fefe026f1585.bindPopup(popup_2f22d6256e1f6715a4c16beb5b27b08f)
+        ;
+
+        
+    
+    
+            var circle_marker_9e5438b2e29ee3fc68044eedc32d6b6f = L.circleMarker(
+                [-6.795, 107.606],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(map_83ec5ed6dd3aaf3465476cd089d35162);
+        
+    
+        var popup_8a53c6d2ec390a093c0ae70ad4bfe22f = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_1cb738327d947be3d55f568ed73c18a2 = $(`<div id="html_1cb738327d947be3d55f568ed73c18a2" style="width: 100.0%; height: 100.0%;">         <b>Risiko:</b> Sedang<br>         <b>MMI:</b> 5<br>         <b>PGA (g):</b> 0.17<br>         <b>Kepadatan Penduduk:</b> 4400         </div>`)[0];
+                popup_8a53c6d2ec390a093c0ae70ad4bfe22f.setContent(html_1cb738327d947be3d55f568ed73c18a2);
+            
+        
+
+        circle_marker_9e5438b2e29ee3fc68044eedc32d6b6f.bindPopup(popup_8a53c6d2ec390a093c0ae70ad4bfe22f)
+        ;
+
+        
+    
+    
+            var circle_marker_7cc82d901dc0c03c2296483c17fdb327 = L.circleMarker(
+                [-6.794, 107.605],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(map_83ec5ed6dd3aaf3465476cd089d35162);
+        
+    
+        var popup_b757c84719e8a6f309057f3f79e00884 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_770e02a347f1a1821b51562f6fe042f4 = $(`<div id="html_770e02a347f1a1821b51562f6fe042f4" style="width: 100.0%; height: 100.0%;">         <b>Risiko:</b> Sedang<br>         <b>MMI:</b> 5<br>         <b>PGA (g):</b> 0.15<br>         <b>Kepadatan Penduduk:</b> 4100         </div>`)[0];
+                popup_b757c84719e8a6f309057f3f79e00884.setContent(html_770e02a347f1a1821b51562f6fe042f4);
+            
+        
+
+        circle_marker_7cc82d901dc0c03c2296483c17fdb327.bindPopup(popup_b757c84719e8a6f309057f3f79e00884)
+        ;
+
+        
+    
+    
+            var circle_marker_17f1a036550b48fabd8d1e6f6ce1db84 = L.circleMarker(
+                [-6.793, 107.604],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(map_83ec5ed6dd3aaf3465476cd089d35162);
+        
+    
+        var popup_4e80a1ef88532159ffe72af8d1cd0176 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_041f10f1778b85eddfcc3ca49b1df9eb = $(`<div id="html_041f10f1778b85eddfcc3ca49b1df9eb" style="width: 100.0%; height: 100.0%;">         <b>Risiko:</b> Rendah<br>         <b>MMI:</b> 4<br>         <b>PGA (g):</b> 0.13<br>         <b>Kepadatan Penduduk:</b> 3800         </div>`)[0];
+                popup_4e80a1ef88532159ffe72af8d1cd0176.setContent(html_041f10f1778b85eddfcc3ca49b1df9eb);
+            
+        
+
+        circle_marker_17f1a036550b48fabd8d1e6f6ce1db84.bindPopup(popup_4e80a1ef88532159ffe72af8d1cd0176)
+        ;
+
+        
+    
+    
+            var circle_marker_f5592aacb7b891569895e7a915f1fe01 = L.circleMarker(
+                [-6.792, 107.603],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(map_83ec5ed6dd3aaf3465476cd089d35162);
+        
+    
+        var popup_ff0ccb8de9f36d6c3be798cd579e421c = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_449ceb813aa75cc4a764323a0d0278b9 = $(`<div id="html_449ceb813aa75cc4a764323a0d0278b9" style="width: 100.0%; height: 100.0%;">         <b>Risiko:</b> Rendah<br>         <b>MMI:</b> 4<br>         <b>PGA (g):</b> 0.11<br>         <b>Kepadatan Penduduk:</b> 3500         </div>`)[0];
+                popup_ff0ccb8de9f36d6c3be798cd579e421c.setContent(html_449ceb813aa75cc4a764323a0d0278b9);
+            
+        
+
+        circle_marker_f5592aacb7b891569895e7a915f1fe01.bindPopup(popup_ff0ccb8de9f36d6c3be798cd579e421c)
+        ;
+
+        
+    
+    
+            var circle_marker_8af2728331434db0e23d2693f1ec499b = L.circleMarker(
+                [-6.791, 107.602],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(map_83ec5ed6dd3aaf3465476cd089d35162);
+        
+    
+        var popup_4b010764c550bb257d51e9557183a934 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_0790cabbda01ac678854531295a337e3 = $(`<div id="html_0790cabbda01ac678854531295a337e3" style="width: 100.0%; height: 100.0%;">         <b>Risiko:</b> Rendah<br>         <b>MMI:</b> 4<br>         <b>PGA (g):</b> 0.1<br>         <b>Kepadatan Penduduk:</b> 3200         </div>`)[0];
+                popup_4b010764c550bb257d51e9557183a934.setContent(html_0790cabbda01ac678854531295a337e3);
+            
+        
+
+        circle_marker_8af2728331434db0e23d2693f1ec499b.bindPopup(popup_4b010764c550bb257d51e9557183a934)
+        ;
+
+        
+    
+    
+            var circle_marker_10c70dabb54248685b67b67d06e479a3 = L.circleMarker(
+                [-6.79, 107.601],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(map_83ec5ed6dd3aaf3465476cd089d35162);
+        
+    
+        var popup_fd9bf8e7ccf18dcfa6999de3810ace6c = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_0e294f6a60afebcba90f6f6a45e9d6b2 = $(`<div id="html_0e294f6a60afebcba90f6f6a45e9d6b2" style="width: 100.0%; height: 100.0%;">         <b>Risiko:</b> Rendah<br>         <b>MMI:</b> 4<br>         <b>PGA (g):</b> 0.09<br>         <b>Kepadatan Penduduk:</b> 3000         </div>`)[0];
+                popup_fd9bf8e7ccf18dcfa6999de3810ace6c.setContent(html_0e294f6a60afebcba90f6f6a45e9d6b2);
+            
+        
+
+        circle_marker_10c70dabb54248685b67b67d06e479a3.bindPopup(popup_fd9bf8e7ccf18dcfa6999de3810ace6c)
+        ;
+
+        
+    
+    
+            tile_layer_6bc8d7f67c6a6a41e47caffeac26cdfe.addTo(map_83ec5ed6dd3aaf3465476cd089d35162);
+        
+</script>
+</html>
